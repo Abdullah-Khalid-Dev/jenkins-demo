@@ -4,7 +4,7 @@ pipeline{
     stage('FROM GITHUB'){
       steps{
         sh 'echo "Running Jenkinsfile straight from GitHub!"'
-        sh 'ls -la
+        sh 'ls -la'
       }
     }
   }
