@@ -8,6 +8,12 @@ choice(name:'ENV', choices:['dev', 'prod'], description: 'target env')
   }
   
   stages{
+    stage('Docker Check') {
+            steps {
+                sh 'docker --version'
+                sh 'docker ps'
+            }
+        }
     stage('Setup'){
       steps{
        sh 'mkdir -p logs'
