@@ -1,16 +1,31 @@
 pipeline{
   agent any
+  environment { 
+    APP_NAME= "zoo-service"
+  }
+  parameters{
+choice(name:'ENV', choices:['dev', 'prod'], description: 'target env')
+  }
+  
   stages{
-    stage('FROM GITHUB'){
+    stage('Setup'){
       steps{
-        sh 'echo "Running Jenkinsfile straight from GitHub!"'
-        sh 'ls -la'
+       sh 'mkdir -p logs'
+       sh 'echo "Run #${BUILD_NUMBER} Env: $ENV" >> logs/app.log'
       }
+    }
+    stage('secret'){
+      steps{
+        withCredentials([string(credentialsId:'demo-api-token', variable:'TOKEN')]){
+        sh ' echo "TOKEN: $TOKEN"'
+        }
+        }
+                        
     }
   }
   post{
     always{
-      sh 'echo "GitHub Jenkinsfile build finished."'
+      sh 'echo "Completed $APP_NAME"'
     }
   }
 }
